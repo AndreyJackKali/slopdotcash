@@ -1,5 +1,4 @@
 // spec/fees/conversion.md, "Native gas is reserved before signing and committed atomically with the signed row"
-import type { Address, Hex } from "viem";
 import { describe, expect, it } from "vitest";
 import { checkedDlnOrder } from "../src/dln/evmCalldata.ts";
 import { type DlnOrderCall, dlnOrderCalldata } from "../src/evm/abi.ts";
@@ -19,8 +18,8 @@ const baseOrder: DlnOrderCall = {
 
 describe('dlnOrderCalldata validation (spec/fees/conversion.md, "Native gas is reserved before signing and committed atomically with the signed row")', () => {
   it("refuses odd-length hex metadata instead of silently padding bytes", () => {
-    expect(dlnOrderCalldata({ ...baseOrder, metadata: "0x1" as Hex })).toBeUndefined();
-    expect(dlnOrderCalldata({ ...baseOrder, metadata: "0xabc" as Hex })).toBeUndefined();
+    expect(dlnOrderCalldata({ ...baseOrder, metadata: "0x1" })).toBeUndefined();
+    expect(dlnOrderCalldata({ ...baseOrder, metadata: "0xabc" })).toBeUndefined();
   });
 
   it("returns undefined instead of throwing when uint256 bounds or addresses are invalid", () => {
@@ -29,7 +28,7 @@ describe('dlnOrderCalldata validation (spec/fees/conversion.md, "Native gas is r
     expect(dlnOrderCalldata({ ...baseOrder, takeAmount: overflow })).toBeUndefined();
     expect(dlnOrderCalldata({ ...baseOrder, takeChainId: -1n })).toBeUndefined();
     expect(dlnOrderCalldata({ ...baseOrder, takeChainId: overflow })).toBeUndefined();
-    expect(dlnOrderCalldata({ ...baseOrder, giveToken: "0x1234" as Address })).toBeUndefined();
+    expect(dlnOrderCalldata({ ...baseOrder, giveToken: "0x1234" })).toBeUndefined();
   });
 
   it("encodes valid even-length metadata that round-trips through checkedDlnOrder", () => {
